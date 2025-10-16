@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BethPc - Servicios de Computación</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4cb3);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1547082299-de196ea013d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: #333;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #ffd633;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Servicios Section */
+        .servicios {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .servicio-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .servicio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .servicio-img {
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #1a2a6c;
+        }
+        
+        .servicio-content {
+            padding: 25px;
+        }
+        
+        .servicio-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #1a2a6c;
+        }
+        
+        .servicio-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .precio {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2a4cb3;
+            margin-bottom: 15px;
+        }
+        
+        /* Precios Section */
+        .precios {
+            padding: 80px 0;
+            background: #f9f9f9;
+        }
+        
+        .tabla-precios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .precio-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .precio-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .precio-header {
+            background: #1a2a6c;
+            color: white;
+            padding: 20px;
+        }
+        
+        .precio-header h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .precio-header .precio {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        .precio-body {
+            padding: 30px 20px;
+        }
+        
+        .precio-body ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .precio-body ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .precio-body ul li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Contacto Section */
+        .contacto {
+            padding: 80px 0;
+        }
+        
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .info-contacto h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1a2a6c;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-item i {
+            font-size: 20px;
+            color: #1a2a6c;
+            margin-right: 15px;
+            width: 30px;
+        }
+        
+        .form-contacto h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1a2a6c;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: #ffcc00;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #ffcc00;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #ffcc00;
+            color: #333;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-desktop"></i>
+                    BethPc
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#precios">Precios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Expertos en Tecnología</h1>
+                <p>En BethPc nos especializamos en armar computadoras desde cero, reparar laptops y otros dispositivos electrónicos. Confía en nosotros para mantener tu tecnología funcionando perfectamente.</p>
+                <a href="#contacto" class="btn">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section class="servicios" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Ofrecemos una amplia gama de servicios para satisfacer todas tus necesidades tecnológicas.</p>
+            </div>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="servicio-img">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="servicio-content">
+                        <h3>Armado de PC Personalizadas</h3>
+                        <p>Creamos computadoras personalizadas según tus necesidades específicas, ya sea para gaming, trabajo o uso doméstico.</p>
+                        <div class="precio">Desde $500</div>
+                        <a href="#contacto" class="btn">Solicitar</a>
+                    </div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-img">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="servicio-content">
+                        <h3>Reparación de Laptops</h3>
+                        <p>Reparamos todo tipo de laptops, desde problemas de pantalla hasta fallas de hardware y software.</p>
+                        <div class="precio">Desde $80</div>
+                        <a href="#contacto" class="btn">Solicitar</a>
+                    </div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-img">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="servicio-content">
+                        <h3>Actualización de Hardware</h3>
+                        <p>Mejoramos el rendimiento de tu equipo actualizando componentes como RAM, discos duros, tarjetas gráficas, etc.</p>
+                        <div class="precio">Desde $60</div>
+                        <a href="#contacto" class="btn">Solicitar</a>
+                    </div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-img">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="servicio-content">
+                        <h3>Limpieza y Mantenimiento</h3>
+                        <p>Realizamos limpieza profunda y mantenimiento preventivo para prolongar la vida útil de tus dispositivos.</p>
+                        <div class="precio">Desde $40</div>
+                        <a href="#contacto" class="btn">Solicitar</a>
+                    </div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-img">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <div class="servicio-content">
+                        <h3>Eliminación de Virus y Malware</h3>
+                        <p>Limpiamos tu sistema de cualquier software malicioso y te asesoramos sobre cómo mantenerlo protegido.</p>
+                        <div class="precio">Desde $50</div>
+                        <a href="#contacto" class="btn">Solicitar</a>
+                    </div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-img">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="servicio-content">
+                        <h3>Recuperación de Datos</h3>
+                        <p>Recuperamos información importante de discos duros dañados, memorias USB y otros dispositivos de almacenamiento.</p>
+                        <div class="precio">Desde $100</div>
+                        <a href="#contacto" class="btn">Solicitar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Precios Section -->
+    <section class="precios" id="precios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Precios</h2>
+                <p>Ofrecemos precios competitivos y transparentes para todos nuestros servicios.</p>
+            </div>
+            <div class="tabla-precios">
+                <div class="precio-card">
+                    <div class="precio-header">
+                        <h3>Básico</h3>
+                        <div class="precio">$40</div>
+                        <p>Servicio único</p>
+                    </div>
+                    <div class="precio-body">
+                        <ul>
+                            <li>Limpieza interna</li>
+                            <li>Optimización de sistema</li>
+                            <li>Diagnóstico gratuito</li>
+                            <li>Garantía de 30 días</li>
+                        </ul>
+                        <a href="#contacto" class="btn">Contratar</a>
+                    </div>
+                </div>
+                <div class="precio-card">
+                    <div class="precio-header">
+                        <h3>Estándar</h3>
+                        <div class="precio">$80</div>
+                        <p>Servicio completo</p>
+                    </div>
+                    <div class="precio-body">
+                        <ul>
+                            <li>Todo lo del plan Básico</li>
+                            <li>Reparación de hardware</li>
+                            <li>Instalación de software</li>
+                            <li>Eliminación de virus</li>
+                            <li>Garantía de 60 días</li>
+                        </ul>
+                        <a href="#contacto" class="btn">Contratar</a>
+                    </div>
+                </div>
+                <div class="precio-card">
+                    <div class="precio-header">
+                        <h3>Premium</h3>
+                        <div class="precio">$150</div>
+                        <p>Servicio integral</p>
+                    </div>
+                    <div class="precio-body">
+                        <ul>
+                            <li>Todo lo del plan Estándar</li>
+                            <li>Actualización de componentes</li>
+                            <li>Recuperación de datos</li>
+                            <li>Soporte prioritario</li>
+                            <li>Garantía de 90 días</li>
+                        </ul>
+                        <a href="#contacto" class="btn">Contratar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contáctanos</h2>
+                <p>Estamos aquí para ayudarte con cualquier problema tecnológico que tengas.</p>
+            </div>
+            <div class="contacto-grid">
+                <div class="info-contacto">
+                    <h3>Información de Contacto</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Calle Tecnología 123, Ciudad Digital</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+1 234 567 890</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@bethpc.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Viernes: 9:00 - 18:00</p>
+                            <p>Sábados: 9:00 - 14:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-contacto">
+                    <h3>Envíanos un Mensaje</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="servicio">Servicio de Interés</label>
+                            <select id="servicio" class="form-control">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="armado">Armado de PC</option>
+                                <option value="reparacion">Reparación de Laptops</option>
+                                <option value="actualizacion">Actualización de Hardware</option>
+                                <option value="mantenimiento">Limpieza y Mantenimiento</option>
+                                <option value="virus">Eliminación de Virus</option>
+                                <option value="datos">Recuperación de Datos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre Nosotros</h3>
+                    <p>BethPc es una empresa especializada en soluciones tecnológicas, con años de experiencia en el armado de computadoras y reparación de dispositivos electrónicos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#precios">Precios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="#">Armado de PC</a></li>
+                        <li><a href="#">Reparación de Laptops</a></li>
+                        <li><a href="#">Actualización de Hardware</a></li>
+                        <li><a href="#">Limpieza y Mantenimiento</a></li>
+                        <li><a href="#">Eliminación de Virus</a></li>
+                        <li><a href="#">Recuperación de Datos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 BethPc. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Manejo del formulario de contacto
+        const contactForm = document.querySelector('.form-contacto form');
+        if(contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Aquí iría la lógica para enviar el formulario
+                alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.');
+                this.reset();
+            });
+        }
+    </script>
+</body>
+</html>
